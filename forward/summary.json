@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-01T09:09:52+00:00",
+ "updated_utc": "2026-12-01T09:22:04+00:00",
  "rules": {
   "R1": {
    "closed": 38,
@@ -12,7 +12,7 @@
   },
   "R2": {
    "closed": 19,
-   "open": 0,
+   "open": 2,
    "mean_net": -0.00607,
    "win": 0.316,
    "profit_factor": 0.195,
@@ -21,7 +21,7 @@
   },
   "ALL": {
    "closed": 57,
-   "open": 3,
+   "open": 5,
    "mean_net": -0.00581,
    "win": 0.368,
    "profit_factor": 0.222,
