@@ -94,3 +94,4 @@ id,day,rule,sym,entry_hhmm,entry,target,stop,status,exit_hhmm,exit,exit_reason,n
 2026-12-14_PRESIGHT_R2,2026-12-14,R2,PRESIGHT,0630,3.85,3.8885,3.8192,open,,,,,,
 2026-12-14_ADNOCLS_R2,2026-12-14,R2,ADNOCLS,0643,8.58,8.6658,8.5114,open,,,,,,
 2026-12-14_BOROUGE_R1,2026-12-14,R1,BOROUGE,0643,2.59,2.6159,2.5693,open,,,,,,
+2026-12-14_ADIB_R1,2026-12-14,R1,ADIB,0655,24.26,24.5026,24.0659,open,,,,,,
