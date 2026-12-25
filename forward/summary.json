@@ -1,13 +1,13 @@
 {
- "updated_utc": "2026-12-25T10:33:39+00:00",
+ "updated_utc": "2026-12-25T10:46:23+00:00",
  "rules": {
   "R1": {
-   "closed": 76,
-   "open": 2,
-   "mean_net": -0.00648,
-   "win": 0.316,
-   "profit_factor": 0.168,
-   "mean_excess_vs_ew": -0.00063,
+   "closed": 78,
+   "open": 0,
+   "mean_net": -0.00655,
+   "win": 0.308,
+   "profit_factor": 0.163,
+   "mean_excess_vs_ew": -0.0007,
    "judgeable": true
   },
   "R2": {
@@ -20,12 +20,12 @@
    "judgeable": true
   },
   "ALL": {
-   "closed": 115,
-   "open": 2,
-   "mean_net": -0.00656,
-   "win": 0.296,
-   "profit_factor": 0.163,
-   "mean_excess_vs_ew": -0.00076,
+   "closed": 117,
+   "open": 0,
+   "mean_net": -0.00661,
+   "win": 0.291,
+   "profit_factor": 0.16,
+   "mean_excess_vs_ew": -0.0008,
    "judgeable": true
   }
  }
