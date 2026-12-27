@@ -10,15 +10,21 @@ PAGES = {
             "status": r"/marketwatch/1\.1/trading-status",
         },
     },
+    # Since 2026-12-14 the DFM home page no longer carries prices; they moved to the public Market Watch page (15 min delayed)
     "dfm": {
-        "page": "https://www.dfm.ae/",
-        "want": {
-            "stocks": r"/mw/v1/stocks",
-            "status": r"/mw/v1/status",
-            "indices": r"/mw/v1/indices",
-        },
+        "page": "https://marketwatch.dfm.ae/",
+        "want": {"stocks": r"marketwatch\.dfm\.ae/d?api/fetch"},
+        "pick": lambda j: pick_dfm(j),
     },
 }
+
+def pick_dfm(j):
+    """Market Watch answers several commands in one reply: return the stocks table, else None."""
+    for part in j if isinstance(j, list) else []:
+        d = part.get("data") if isinstance(part, dict) else None
+        if isinstance(d, list) and len(d) > 30 and isinstance(d[0], dict) and "lastradeprice" in d[0] and "totalvolume" in d[0]:
+            return d
+    return None
 
 now = datetime.datetime.now(datetime.timezone.utc)
 out = {"ts_utc": now.isoformat(timespec="seconds"), "sources": {}}
@@ -35,7 +41,10 @@ with sync_playwright() as p:
                 for key, pat in cfg["want"].items():
                     if re.search(pat, r.url) and r.status == 200 and key not in got:
                         try:
-                            got[key] = json.loads(r.text())
+                            val = json.loads(r.text())
+                            val = cfg["pick"](val) if "pick" in cfg else val
+                            if val is not None:
+                                got[key] = val
                         except Exception:
                             pass
             pg.on("response", on_resp)
