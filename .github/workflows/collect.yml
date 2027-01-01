@@ -33,8 +33,7 @@ jobs:
             if [ $DOW -le 5 ] && [ $HM -ge 605 ] && [ $HM -le 1055 ]; then
               python collect.py || echo "collect failed"
               python forward.py . || echo "forward failed"
-              if [ $HM -ge 1040 ]; then python report.py . || echo "report failed"; fi
-              mkdir -p data forward report; git add -A data forward report
+              mkdir -p data forward; git add -A data forward
               git commit -m snapshot || echo "nothing to commit"
               git pull --rebase || true
               git push || true
