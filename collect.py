@@ -7,6 +7,8 @@ PAGES = {
         "page": "https://www.adx.ae/",
         "want": {
             "stocks": r"/marketwatch/1\.1/securityBoards/mainMarket",
+            # All boards in one table. Only the rows the main board does not have are kept (ANAN, MODON, GHITHA ...)
+            "board": r"/marketwatch/1\.1/securityBoard/marketwatch",
             "status": r"/marketwatch/1\.1/trading-status",
         },
     },
@@ -25,6 +27,15 @@ def pick_dfm(j):
         if isinstance(d, list) and len(d) > 30 and isinstance(d[0], dict) and "lastradeprice" in d[0] and "totalvolume" in d[0]:
             return d
     return None
+
+def keep_extra(got):
+    """Keep only the board rows that are missing from the main board, so the files stay small."""
+    try:
+        main = {r["companySymbol"] for r in got["stocks"]["response"]["results"]}
+        rows = [r for r in got["board"]["response"]["results"] if r["companySymbol"] not in main]
+        got["board"] = {"response": {"results": rows}}
+    except Exception:
+        got.pop("board", None)  # the main board works without it
 
 now = datetime.datetime.now(datetime.timezone.utc)
 out = {"ts_utc": now.isoformat(timespec="seconds"), "sources": {}}
@@ -50,13 +61,15 @@ with sync_playwright() as p:
             pg.on("response", on_resp)
             pg.goto(cfg["page"], wait_until="domcontentloaded", timeout=60000)
             for _ in range(20):
-                if "stocks" in got:
+                if "stocks" in got and ("board" in got or "board" not in cfg["want"]):
                     break
                 pg.wait_for_timeout(1500)
             pg.wait_for_timeout(1500)
             ctx.close()
         except Exception as e:
             rec["error"] = str(e)[:200]
+        if "board" in got:
+            keep_extra(got)
         rec["parts"] = got
         rec["ok"] = "stocks" in got
         out["sources"][name] = rec
